@@ -1,6 +1,8 @@
 """Public Zentraly client, capability APIs, model helpers and errors."""
 
+from .attribute_device import ZentralyAttributeApi
 from .client import ZentralyApi
+from .commands.attributes import Attribute, AttributeCommands
 from .device import ZentralyDevice, ZentralyDeviceInfo
 from .device_classes.binary_sensor.api import ZentralyBinarySensorApi
 from .device_classes.binary_sensor.capabilities import BinarySensorCapability
@@ -43,6 +45,9 @@ from .exceptions import (
 )
 
 __all__ = [
+    "Attribute",
+    "AttributeCommands",
+    "ZentralyAttributeApi",
     "BinarySensorCapability",
     "ButtonCapability",
     "ClimateCapability",

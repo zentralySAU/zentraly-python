@@ -14,6 +14,7 @@ class ZentralyDeviceCommands:
     """Base commands for Zentraly devices."""
 
     capabilities: frozenset[object] = frozenset()
+    child_validation_requires_read = True
     channel_endpoints: tuple[int, ...] = (1,)
     power_state_updates: dict[object, Any] = {}
     capability_dependencies: dict[object, object] = {}

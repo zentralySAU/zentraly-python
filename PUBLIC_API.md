@@ -1,6 +1,6 @@
 # Zentraly public Python API
 
-Distribution and import name: **zentraly**. This document defines the public consumer contract for release `0.4.1`.
+Distribution and import name: **zentraly**. This document defines the public consumer contract for release `0.5.0`.
 
 ## Supported imports
 
@@ -51,6 +51,25 @@ notes: a minor increment during 0.x, and a major increment from 1.0. Prefer a
 deprecation period. Enums and the catalog may gain new capabilities/models; do not
 assume their current members are exhaustive forever. Internal imports are retained
 in this change; only the root is the long-term import contract.
+
+## Addressed capability API (0.5.0)
+
+Models with addressed capabilities return an `AttributeCommands` definition.
+Construct `ZentralyAttributeApi(device, commands, direct=...)` to access their
+fields, call `refresh()` or `write(key, value)`, and use `subscribe(callback)`
+to observe batches of updated values. `fields` and `values` are read-only from the
+consumer's perspective. `enabled(field)` evaluates mode-dependent prerequisites.
+The API receives reports even for currently blocked capabilities.
+
+Keys identify functions and optional logical channels independently of physical
+endpoint, cluster, and attribute. Reads of the same address are shared across
+the capabilities it represents. Values and operations use application-level
+units and option names. The library determines the encoded values and actions.
+As with the existing APIs, the caller controls the polling schedule and must
+unsubscribe on unload.
+
+The existing APIs remain available for the previously supported models. A
+device also exposes its commercial product codes as `device.product_codes`.
 
 ## Lifecycle
 
@@ -164,8 +183,8 @@ and capability APIs remain compatible.
 catalog. Clients must not schedule recurring reads (including version metadata)
 when it is false. Initial reads, reconnection reads, explicit requests and writes
 remain supported, as do incoming reports. This policy does not affect the gateway
-connection keepalive. ZTTZB, ZTAAI, ZTHZB, ZTHG2 and ZTAAK disable periodic polling; all other current
-models enable it. The value is explicit model metadata, not inferred at runtime
+connection keepalive. ZTTZB, ZTAAI, ZTTRV, ZTLGS, OESAM, OESAO, ZTHZB, ZTHG2, and ZTAAK disable
+periodic polling. Other supported models enable it. The value is explicit model metadata, not inferred at runtime
 from the presence of a battery capability.
 
 
@@ -202,12 +221,8 @@ and refresh-device-info buttons do not gain periodic reads. Battery and gateway
 models with periodic polling disabled retain initial, explicit and reconnect
 reads, plus reports. Firmware/hardware refresh rules are unchanged.
 
-### Delivery order for Home Assistant
+### Releases used by Home Assistant
 
-Publish a new library version first. Submit the standalone dependency bump, then
-the shared integration foundation. Once that common base is accepted, each
-platform addition can branch from the same accepted commit; no platform PR
-requires another platform PR. Each must include its own entity translations,
-platform-specific tests and a representative supported model if the initial
-thermostat lacks that platform. Shared helper changes belong in the foundation.
-Review feedback must be propagated to the complete integration when applicable.
+Publish and verify the library distribution before releasing a Marketplace
+integration that requires it. The integration pins the exact library version.
+Test the installed wheel with the corresponding integration release.

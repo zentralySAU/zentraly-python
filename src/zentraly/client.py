@@ -409,6 +409,8 @@ class ZentralyApi:
             raise ValueError(f"Unsupported Zentraly child device model: {device_id}")
 
         commands = get_device_commands(device_model)
+        if not commands.child_validation_requires_read:
+            return
 
         rid, response = await self._connection.async_send_command(
             lambda rid: commands.build_validation_command(
