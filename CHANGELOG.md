@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-18
+
+- Add commands and metadata for 16 models, including report-only sensors, a dimmer, a curtain controller and valves.
+- Key each logical capability independently of its wire endpoint and combine readings for capabilities that share an attribute.
+- Expand gateway child compatibility and let each model choose whether and how to validate reachability.
+- Support ZTTRV profile changes and prevent restricted reads and writes while the device is in Slave mode.
+
 ## 0.4.1 — 2026-11-19
 
 - Keep optional hardware/firmware reads independent of device reachability, so a missing version response does not make working entities unavailable.

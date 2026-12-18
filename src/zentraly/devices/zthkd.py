@@ -1,0 +1,111 @@
+"""Commands for the Zentraly ZTHKD."""
+
+from ..commands.attributes import RESET, Access, Attribute, AttributeCommands
+
+
+class ZthkdCommands(AttributeCommands):
+    """Attributes supported by ZTHKD."""
+
+    validation_attribute = Attribute("identity.reachable", 65006, 0, decode_as="level")
+    attributes = (
+        RESET,
+        Attribute(
+            "switch.power.1",
+            65006,
+            0,
+            access=Access.READ_ZCL,
+            decode_as="level",
+            channel=1,
+            effects=(("select.operation_mode.1", "manual"),),
+        ),
+        Attribute(
+            "select.operation_mode.1",
+            65006,
+            28,
+            access=Access.READ_WRITE,
+            options=((1, "manual"), (2, "auto")),
+            channel=1,
+        ),
+        Attribute(
+            "switch.return_to_crono.1",
+            65006,
+            29,
+            access=Access.READ_WRITE,
+            decode_as="boolean",
+            category="config",
+            channel=1,
+        ),
+        Attribute(
+            "switch.timer_off_enable.1",
+            65006,
+            50,
+            access=Access.READ_WRITE,
+            decode_as="boolean",
+            category="config",
+            channel=1,
+        ),
+        Attribute(
+            "number.timer_off.1",
+            65006,
+            51,
+            access=Access.READ_WRITE,
+            decode_as="timer_off",
+            bounds=(1, 30, 1),
+            category="config",
+            unit="min",
+            device_class="duration",
+            channel=1,
+        ),
+        Attribute(
+            "switch.power.2",
+            65006,
+            0,
+            endpoint=2,
+            access=Access.READ_ZCL,
+            decode_as="level",
+            channel=2,
+            effects=(("select.operation_mode.2", "manual"),),
+        ),
+        Attribute(
+            "select.operation_mode.2",
+            65006,
+            28,
+            endpoint=2,
+            access=Access.READ_WRITE,
+            options=((1, "manual"), (2, "auto")),
+            channel=2,
+        ),
+        Attribute(
+            "switch.return_to_crono.2",
+            65006,
+            29,
+            endpoint=2,
+            access=Access.READ_WRITE,
+            decode_as="boolean",
+            category="config",
+            channel=2,
+        ),
+        Attribute(
+            "switch.timer_off_enable.2",
+            65006,
+            50,
+            endpoint=2,
+            access=Access.READ_WRITE,
+            decode_as="boolean",
+            category="config",
+            channel=2,
+        ),
+        Attribute(
+            "number.timer_off.2",
+            65006,
+            51,
+            endpoint=2,
+            access=Access.READ_WRITE,
+            decode_as="timer_off",
+            bounds=(1, 30, 1),
+            category="config",
+            unit="min",
+            device_class="duration",
+            channel=2,
+        ),
+    )

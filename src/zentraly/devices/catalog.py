@@ -23,6 +23,22 @@ class DeviceModel(Enum):
     ZTBZB = "ztbzb"
     ZTBZH = "ztbzh"
     ZTEIE = "zteie"
+    ZTIIO = "ztiio"
+    ZTMTZ = "ztmtz"
+    ZTHKA = "zthka"
+    ZTHKV = "zthkv"
+    ZTTRV = "zttrv"
+    ZTHKD = "zthkd"
+    ZTLGS = "ztlgs"
+    ZTAAM = "ztaam"
+    ZTWKV = "ztwkv"
+    ZTWKC = "ztwkc"
+    ZTWKR = "ztwkr"
+    ZTCCZ = "ztccz"
+    ZTCCY = "ztccy"
+    ZTPRD = "ztprd"
+    OESAO = "oesao"
+    OESAM = "oesam"
     UNKNOWN = "unknown"
 
 
@@ -31,6 +47,7 @@ class DeviceDefinition(TypedDict):
 
     model: DeviceModel
     commercial_name: str
+    product_codes: tuple[str, ...]
     supports_zeroconf: bool
     supports_periodic_polling: bool
     allowed_child_models: frozenset[DeviceModel]
@@ -41,6 +58,7 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     "ZTTIN": {
         "model": DeviceModel.ZTTIN,
         "commercial_name": "Termostato Inalámbrico Wi-Fi",
+        "product_codes": ("10001880",),
         "supports_zeroconf": True,
         "supports_periodic_polling": True,
         "allowed_child_models": frozenset(
@@ -52,7 +70,8 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     },
     "ZTBIN": {
         "model": DeviceModel.ZTBIN,
-        "commercial_name": "Boiler Inalámbrico",
+        "commercial_name": "Extensión de Caldera Inalámbrica Wi-Fi",
+        "product_codes": ("10001880",),
         "supports_zeroconf": False,
         "supports_periodic_polling": True,
         "allowed_child_models": frozenset(),
@@ -61,6 +80,7 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     "ZTTWZ": {
         "model": DeviceModel.ZTTWZ,
         "commercial_name": "Termostato Wi-Fi Zentraly Home",
+        "product_codes": ("10002026",),
         "supports_zeroconf": True,
         "supports_periodic_polling": True,
         "allowed_child_models": frozenset(),
@@ -68,7 +88,8 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     },
     "ZTREA": {
         "model": DeviceModel.ZTREA,
-        "commercial_name": "Radiador electrico",
+        "commercial_name": "Radiador Eléctrico Broen E Smart",
+        "product_codes": ("10001827", "10001828", "10001830"),
         "supports_zeroconf": True,
         "supports_periodic_polling": True,
         "allowed_child_models": frozenset(),
@@ -76,7 +97,8 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     },
     "ZTEIM": {
         "model": DeviceModel.ZTEIM,
-        "commercial_name": "Enchufe zentraly mini",
+        "commercial_name": "Enchufe Mini Wi-Fi",
+        "product_codes": ("10002025",),
         "supports_zeroconf": True,
         "supports_periodic_polling": True,
         "allowed_child_models": frozenset(),
@@ -84,7 +106,8 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     },
     "ZTIKD": {
         "model": DeviceModel.ZTIKD,
-        "commercial_name": "Smart Switch Kinetic dual Wi-Fi",
+        "commercial_name": "Smart Switch Kinetic Dual Wi-Fi",
+        "product_codes": ("10001893",),
         "supports_zeroconf": True,
         "supports_periodic_polling": True,
         "allowed_child_models": frozenset(),
@@ -93,6 +116,7 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     "ZTIKS": {
         "model": DeviceModel.ZTIKS,
         "commercial_name": "Smart Switch Kinetic Simple Wi-Fi",
+        "product_codes": ("10001901",),
         "supports_zeroconf": True,
         "supports_periodic_polling": True,
         "allowed_child_models": frozenset(),
@@ -101,6 +125,7 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     "ZTHZB": {
         "model": DeviceModel.ZTHZB,
         "commercial_name": "Puerta de Enlace Zentraly Home",
+        "product_codes": ("10001871",),
         "supports_zeroconf": True,
         "supports_periodic_polling": False,
         "allowed_child_models": frozenset(
@@ -112,6 +137,16 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
                 DeviceModel.ZTBZH,
                 DeviceModel.ZTEIE,
                 DeviceModel.ZTMWZ,
+                DeviceModel.ZTIIO,
+                DeviceModel.ZTMTZ,
+                DeviceModel.ZTHKA,
+                DeviceModel.ZTHKV,
+                DeviceModel.ZTTRV,
+                DeviceModel.ZTHKD,
+                DeviceModel.ZTLGS,
+                DeviceModel.ZTAAM,
+                DeviceModel.OESAO,
+                DeviceModel.OESAM,
             }
         ),
         "max_children": None,
@@ -119,6 +154,7 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     "ZTHG2": {
         "model": DeviceModel.ZTHG2,
         "commercial_name": "Puerta de Enlace ZH Plus",
+        "product_codes": ("10002648",),
         "supports_zeroconf": True,
         "supports_periodic_polling": False,
         "allowed_child_models": frozenset(
@@ -130,13 +166,24 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
                 DeviceModel.ZTBZH,
                 DeviceModel.ZTEIE,
                 DeviceModel.ZTMWZ,
+                DeviceModel.ZTIIO,
+                DeviceModel.ZTMTZ,
+                DeviceModel.ZTHKA,
+                DeviceModel.ZTHKV,
+                DeviceModel.ZTTRV,
+                DeviceModel.ZTHKD,
+                DeviceModel.ZTLGS,
+                DeviceModel.ZTAAM,
+                DeviceModel.OESAO,
+                DeviceModel.OESAM,
             }
         ),
         "max_children": None,
     },
     "ZTAAK": {
         "model": DeviceModel.ZTAAK,
-        "commercial_name": "Puerta de Enlace ZH Light",
+        "commercial_name": "Puerta de Enlace ZH Lite",
+        "product_codes": ("10002699",),
         "supports_zeroconf": True,
         "supports_periodic_polling": False,
         "allowed_child_models": frozenset(
@@ -148,6 +195,16 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
                 DeviceModel.ZTBZH,
                 DeviceModel.ZTEIE,
                 DeviceModel.ZTMWZ,
+                DeviceModel.ZTIIO,
+                DeviceModel.ZTMTZ,
+                DeviceModel.ZTHKA,
+                DeviceModel.ZTHKV,
+                DeviceModel.ZTTRV,
+                DeviceModel.ZTHKD,
+                DeviceModel.ZTLGS,
+                DeviceModel.ZTAAM,
+                DeviceModel.OESAO,
+                DeviceModel.OESAM,
             }
         ),
         "max_children": None,
@@ -155,6 +212,7 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     "ZTTZB": {
         "model": DeviceModel.ZTTZB,
         "commercial_name": "Termostato Zentraly Home",
+        "product_codes": ("10001872",),
         "supports_zeroconf": False,
         "supports_periodic_polling": False,
         "allowed_child_models": frozenset(),
@@ -163,6 +221,7 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     "ZTBZB": {
         "model": DeviceModel.ZTBZB,
         "commercial_name": "Módulo de Caldera Zentraly Home",
+        "product_codes": ("10001873",),
         "supports_zeroconf": False,
         "supports_periodic_polling": True,
         "allowed_child_models": frozenset(),
@@ -171,6 +230,7 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     "ZTBZH": {
         "model": DeviceModel.ZTBZH,
         "commercial_name": "Módulo de Caldera ZH Mini",
+        "product_codes": ("10002710",),
         "supports_zeroconf": False,
         "supports_periodic_polling": True,
         "allowed_child_models": frozenset(),
@@ -178,7 +238,8 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     },
     "ZTAAI": {
         "model": DeviceModel.ZTAAI,
-        "commercial_name": "Termostato Mini ZH",
+        "commercial_name": "Termostato ZH Mini",
+        "product_codes": ("10002705",),
         "supports_zeroconf": False,
         "supports_periodic_polling": False,
         "allowed_child_models": frozenset(),
@@ -186,7 +247,8 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     },
     "ZTEIE": {
         "model": DeviceModel.ZTEIE,
-        "commercial_name": "Enchufe wifi zentraly home kinetic",
+        "commercial_name": "Enchufe Kinetic Wi-Fi ZH",
+        "product_codes": ("10002006",),
         "supports_zeroconf": True,
         "supports_periodic_polling": True,
         "allowed_child_models": frozenset(),
@@ -194,9 +256,154 @@ DEVICE_PREFIXES: dict[str, DeviceDefinition] = {
     },
     "ZTMWZ": {
         "model": DeviceModel.ZTMWZ,
-        "commercial_name": "Termostato Mini Wi-Fi Zentraly Home",
+        "commercial_name": "Termostato Wi-Fi Mini",
+        "product_codes": ("10001988", "10001986"),
         "supports_zeroconf": True,
         "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTIIO": {
+        "model": DeviceModel.ZTIIO,
+        "commercial_name": "Monitor de Caldera",
+        "product_codes": ("10002711",),
+        "supports_zeroconf": True,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTMTZ": {
+        "model": DeviceModel.ZTMTZ,
+        "commercial_name": "Multizona Zentraly Home",
+        "product_codes": ("10001874",),
+        "supports_zeroconf": False,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTHKA": {
+        "model": DeviceModel.ZTHKA,
+        "commercial_name": "Controlador de Zona Zentraly Home",
+        "product_codes": ("10001892",),
+        "supports_zeroconf": False,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTHKV": {
+        "model": DeviceModel.ZTHKV,
+        "commercial_name": "Control de Zona Dual Zentraly Home",
+        "product_codes": ("10002701",),
+        "supports_zeroconf": False,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTTRV": {
+        "model": DeviceModel.ZTTRV,
+        "commercial_name": "TRV Zentraly Home",
+        "product_codes": ("10001981",),
+        "supports_zeroconf": False,
+        "supports_periodic_polling": False,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTHKD": {
+        "model": DeviceModel.ZTHKD,
+        "commercial_name": "Smart Switch Dual Kinetic Zentraly Home",
+        "product_codes": ("10002005",),
+        "supports_zeroconf": False,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTLGS": {
+        "model": DeviceModel.ZTLGS,
+        "commercial_name": "Electroválvula Zentraly Home",
+        "product_codes": ("10002668",),
+        "supports_zeroconf": False,
+        "supports_periodic_polling": False,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTAAM": {
+        "model": DeviceModel.ZTAAM,
+        "commercial_name": "Smart Plug Repetidor Zentraly Home",
+        "product_codes": ("10002872",),
+        "supports_zeroconf": False,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTWKV": {
+        "model": DeviceModel.ZTWKV,
+        "commercial_name": "Smart Switch Dimmer Kinetic Wi-Fi",
+        "product_codes": ("10001921",),
+        "supports_zeroconf": True,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTWKC": {
+        "model": DeviceModel.ZTWKC,
+        "commercial_name": "Smart Switch Contacto Seco Kinetic Wi-Fi",
+        "product_codes": ("10001960",),
+        "supports_zeroconf": True,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTWKR": {
+        "model": DeviceModel.ZTWKR,
+        "commercial_name": "Smart Switch Roller Kinetic Wi-Fi",
+        "product_codes": ("10002762",),
+        "supports_zeroconf": True,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTCCZ": {
+        "model": DeviceModel.ZTCCZ,
+        "commercial_name": "Controlador CCZ 4.4",
+        "product_codes": ("10001885",),
+        "supports_zeroconf": True,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTCCY": {
+        "model": DeviceModel.ZTCCY,
+        "commercial_name": "Controlador CCZ 8.8",
+        "product_codes": ("10001886",),
+        "supports_zeroconf": True,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "ZTPRD": {
+        "model": DeviceModel.ZTPRD,
+        "commercial_name": "Unidad de Control Bomba Kinetic Wi-Fi",
+        "product_codes": ("10002031",),
+        "supports_zeroconf": True,
+        "supports_periodic_polling": True,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "OESAO": {
+        "model": DeviceModel.OESAO,
+        "commercial_name": "Sensor de Agua Zentraly Home",
+        "product_codes": ("10002647",),
+        "supports_zeroconf": False,
+        "supports_periodic_polling": False,
+        "allowed_child_models": frozenset(),
+        "max_children": 0,
+    },
+    "OESAM": {
+        "model": DeviceModel.OESAM,
+        "commercial_name": "Sensor de Apertura Zentraly Home",
+        "product_codes": ("10002700",),
+        "supports_zeroconf": False,
+        "supports_periodic_polling": False,
         "allowed_child_models": frozenset(),
         "max_children": 0,
     },

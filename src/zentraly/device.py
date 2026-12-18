@@ -83,6 +83,8 @@ class ZentralyDevice:
     @property
     def supports_device_info(self) -> bool:
         """Return whether the model can read either version field."""
+        if not getattr(self.commands, "reads_device_info", True):
+            return False
         return any(
             callable(getattr(self.commands, f"build_read_{field}_version", None))
             and callable(
@@ -97,7 +99,7 @@ class ZentralyDevice:
         Each field is independent: a missing or malformed reading returns None
         for that field. Cached version properties are left for the caller to update.
         """
-        if not self.connected:
+        if not self.connected or not self.supports_device_info:
             return ZentralyDeviceInfo()
         firmware = await self._async_read_version("firmware")
         hardware = await self._async_read_version("hardware")
@@ -310,6 +312,10 @@ class ZentralyDevice:
             )
         self._notify_state()
 
+    def mark_report_received(self) -> None:
+        """Mark this device reachable after a valid capability report."""
+        self._set_responding(True)
+
     def add_state_listener(self, listener: Callable[[], None]) -> Callable[[], None]:
         """Subscribe to shared availability and output changes."""
         self._state_listeners.add(listener)
@@ -403,6 +409,11 @@ class ZentralyDevice:
         """Return the commercial model name."""
 
         return DEVICE_PREFIXES[self.device_model.name]["commercial_name"]
+
+    @property
+    def product_codes(self) -> tuple[str, ...]:
+        """Return the product codes associated with the commercial model."""
+        return DEVICE_PREFIXES[self.device_model.name]["product_codes"]
 
     @property
     def configuration_url(self) -> str:
